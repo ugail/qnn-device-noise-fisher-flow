@@ -4,6 +4,9 @@
 
 A quantum neural network is trained from measurement outcomes, so every quantity the optimiser sees is an average over a finite number of shots. Once the circuit fits its training labels this shot noise does not vanish, and the parameters keep moving among the solutions that fit the data equally well. **This repository holds the code and the archived results showing that, on a device whose noise does not depend on the circuit parameters, this slow motion is a diffusion along the solutions of the noisy device, and that device noise reshapes the implicit bias of shot noise rather than merely blurring it.** The drift of the diffusion lowers the trace of the readout Fisher information, the readout shots set only its clock, and the gradient shots add a diffusion and a drift of their own that can locally point the other way.
 
+<img width="2861" height="1407" alt="Figure9" src="https://github.com/user-attachments/assets/0384f4bd-8547-46be-a3bf-3935bda26a84" />
+
+
 ## What does this show?
 
 The setting is a data re-uploading circuit with a single Pauli-string readout, a squared loss with inverse-variance weights, and stochastic gradient descent with one training example per step, N readout shots and M shots for every parameter-shift circuit. The two-qubit circuit (10 parameters) is simulated on six device models: an ideal device, depolarising noise, an asymmetric readout error, amplitude damping, and two models built from the calibration data of IBM processors (FakeFez and FakeTorino). All results are from exact simulation in the Pauli transfer representation with sampled binomial shots.
